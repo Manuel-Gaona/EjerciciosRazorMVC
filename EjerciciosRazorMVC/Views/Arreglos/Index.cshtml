@@ -1,0 +1,53 @@
+﻿@model EjerciciosRazorMVC.Models.ArreglosModel
+
+@{
+    ViewData["Title"] = "Arreglos";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">Programa 4 - Arreglo Aleatorio</h1>
+
+    <div class="card">
+        <div class="card-header">
+            Arreglo generado
+        </div>
+
+        <div class="card-body">
+            <h5>Arreglo Aleatorio</h5>
+
+            <table class="table table-bordered text-center">
+                <tbody>
+                    <tr>
+                        @foreach (var numero in Model.Numeros)
+                        {
+                            <td>@numero</td>
+                        }
+                    </tr>
+                </tbody>
+            </table>
+
+            <p><strong>Suma:</strong> @Model.Suma</p>
+            <p><strong>Promedio:</strong> @Model.Promedio.ToString("0.00")</p>
+
+            <h5 class="mt-4">Arreglo Ordenado</h5>
+
+            <table class="table table-bordered text-center">
+                <tbody>
+                    <tr>
+                        @foreach (var numero in Model.Ordenados)
+                        {
+                            <td>@numero</td>
+                        }
+                    </tr>
+                </tbody>
+            </table>
+
+            <p><strong>Moda:</strong> @string.Join(", ", Model.Moda)</p>
+            <p><strong>Mediana:</strong> @Model.Mediana</p>
+
+            <a asp-controller="Arreglos" asp-action="Index" class="btn btn-secondary">
+                Generar nuevo arreglo
+            </a>
+        </div>
+    </div>
+</div>

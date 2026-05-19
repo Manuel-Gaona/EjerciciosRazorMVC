@@ -1,0 +1,56 @@
+﻿@model EjerciciosRazorMVC.Models.CesarModel
+
+@{
+    ViewData["Title"] = "Cifrado César";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">Programa 2 - Cifrado César</h1>
+
+    <div class="card">
+        <div class="card-header">
+            Formulario de cifrado y descifrado
+        </div>
+
+        <div class="card-body">
+            <form asp-action="Index" method="post">
+                <div class="mb-3">
+                    <label asp-for="Mensaje" class="form-label">Mensaje</label>
+                    <textarea asp-for="Mensaje" class="form-control" rows="4" placeholder="Escribe el mensaje" required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="N" class="form-label">Valor de desplazamiento n</label>
+                    <input asp-for="N" class="form-control" type="number" min="1" required />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Accion" class="form-label">Acción</label>
+                    <select asp-for="Accion" class="form-select">
+                        <option value="Codificar">Codificar</option>
+                        <option value="Decodificar">Decodificar</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Procesar</button>
+            </form>
+        </div>
+    </div>
+
+    @if (Model != null && !string.IsNullOrEmpty(Model.Resultado))
+    {
+        <div class="card mt-4">
+            <div class="card-header">
+                Resultado
+            </div>
+
+            <div class="card-body">
+                <p><strong>Mensaje resultante:</strong></p>
+                <div class="alert alert-success">
+                    @Model.Resultado
+                </div>
+            </div>
+        </div>
+    }
+</div>
+</div>
